@@ -166,8 +166,8 @@ def _find_dates_when_label_changes(
 
     new_data_start = new_data.index[0]
 
-    existing_labels_in_new_period = joint_labels["current"][new_data_start:].ffill()
-    new_labels_in_new_period = joint_labels["new"][new_data_start:].ffill()
+    existing_labels_in_new_period = joint_labels["current"].ffill()[new_data_start:]
+    new_labels_in_new_period = joint_labels["new"].ffill()[new_data_start:]
 
     match_dates = _find_dates_when_labels_change_given_label_data(
         original_data=original_data,
